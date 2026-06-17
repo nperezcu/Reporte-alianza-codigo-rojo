@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporte de Resultados — Alianza Código Rojo IPS</title>
+<meta name="description" content="Análisis geoespacial de las atenciones de ambulancia de la Alianza Código Rojo IPS en Bogotá.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-content">
+    <span class="badge"><span class="pulse"></span> Reporte de resultados · Análisis geoespacial</span>
+    <h1>Atención prehospitalaria en Bogotá<br><span class="grad">Alianza Código Rojo IPS</span></h1>
+    <p class="lead">De un chat de WhatsApp a un mapa que revela <b>dónde</b>, <b>cuándo</b> y
+    <b>para quién</b> ocurre la emergencia en Bogotá.</p>
+    <div class="autores">
+      <span class="av">NP</span> <b>Nicolas Pérez</b>
+      <span class="dot">·</span>
+      <span class="av">SO</span> <b>Sara Osorio</b>
+    </div>
+    <a class="scroll-hint" href="#contenido" aria-label="Bajar">↓</a>
+  </div>
+</header>
+
+<div class="wrap" id="contenido">
+
+  <p class="intro">Cada llamada a una ambulancia es una carrera
+  contra el tiempo. Pero durante meses, el registro de esas carreras vivió disperso en un chat de
+  <b>WhatsApp</b>: fechas, direcciones y nombres escritos a mano, imposibles de analizar. Este
+  reporte cuenta cómo convertimos <b>1.150</b> de esos mensajes en un mapa claro de dónde, cuándo
+  y para quién ocurre la emergencia en Bogotá.</p>
+
+  <div class="stats" id="stats"></div>
+
+  <section class="panel">
+    <h2>El mapa de la urgencia</h2>
+    <p class="story">Al situar cada atención sobre el mapa de Bogotá, un patrón salta a la vista:
+    las emergencias <b>no se reparten por igual</b>. Se agolpan en ciertos corredores de la ciudad
+    y se aclaran en otros. Para encontrar el orden detrás de esa nube de puntos, agrupamos las
+    atenciones en <b>siete conglomerados</b> con el algoritmo <i>K-means</i>; cada círculo marca el
+    corazón de una zona de demanda.</p>
+    <div class="card"><div id="mapa" class="chart" style="height:520px"></div></div>
+    <p class="caption">Cada punto rojo es una atención; las zonas más intensas indican mayor
+    concentración. El mapa base requiere conexión a internet.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Siete focos, una demanda desigual</h2>
+    <p class="story">Si la demanda fuera uniforme, cada uno de los siete centros cubriría cerca del
+    14%. La realidad es otra: <b>un solo foco concentra más de una de cada cinco emergencias</b>,
+    mientras el más pequeño apenas supera el 8%. Esa desigualdad es, justamente, la oportunidad:
+    señala dónde una base de ambulancia rendiría más.</p>
+    <div class="card"><div id="cobertura" class="chart" style="height:420px"></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>Dónde ubicar las ambulancias</h2>
+    <p class="story">Cada uno de los siete focos define un <b>punto óptimo para una base de
+    ambulancia</b>: el lugar que minimiza la distancia hacia las emergencias de su zona. Situar
+    las unidades en estos centros —y priorizar los que cubren más demanda— es la vía más directa
+    para recortar los tiempos de respuesta. El número de cada base corresponde a su conglomerado.</p>
+    <div class="card"><div id="mapaAmbulancias" class="chart" style="height:520px"></div></div>
+    <p class="caption">Cada marcador es una ubicación recomendada; su tamaño refleja el porcentaje
+    de atenciones que cubre. Los puntos tenues son las atenciones individuales.</p>
+  </section>
+
+  <section class="panel">
+    <h2>El pulso de la ciudad en el tiempo</h2>
+    <p class="story">La urgencia también tiene ritmo. Mes a mes, el volumen de atenciones sube y
+    baja, con picos que anticipan los momentos de mayor presión sobre la operación y permiten
+    planear con antelación.</p>
+    <div class="card"><div id="meses" class="chart" style="height:360px"></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>Una operación que gira en torno a Alcalá</h2>
+    <p class="story">Detrás de casi todas las atenciones hay una misma institución. La
+    <b>IPS Alcalá</b> no es una más entre varias: es el centro de gravedad de toda la operación,
+    y eso define las prioridades del servicio.</p>
+    <div class="card"><div id="ips" class="chart" style="height:340px"></div></div>
+    <p class="caption" id="ipsCap"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Lo que los datos nos dicen</h2>
+    <p class="story">Tres ideas resumen el recorrido: dónde golpea la urgencia, cuándo aprieta y
+    quién la atiende.</p>
+    <div class="conclu" id="conclu"></div>
+  </section>
+
+  <section class="panel closing">
+    <div class="closing-card">
+      <h2 class="no-num">De los datos a la decisión</h2>
+      <p>Lo que empezó como un chat inmanejable hoy es un mapa accionable. Concentrar recursos en
+      los focos de mayor demanda —empezando por el más crítico— y vigilar los picos mensuales puede
+      traducirse en <b>minutos ganados</b> en cada respuesta. Y esos minutos, en una ambulancia,
+      son lo que más importa.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Análisis de Datos Georreferenciados — Alianza Código Rojo IPS.</b>
+    Proyecto de consultoría. Autores: Nicolas Pérez y Sara Osorio.</p>
+    <p>Los datos originales contienen información personal de pacientes; este reporte presenta
+    únicamente resultados agregados.</p>
+  </footer>
+</div>
+
+<!-- Librería de gráficos (local, no requiere internet) -->
+<script src="plotly.min.js" charset="utf-8"></script>
+<!-- Datos del análisis -->
+<script src="data.js"></script>
+<!-- Lógica de la página -->
+<script src="app.js"></script>
+</body>
+</html>
